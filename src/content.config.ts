@@ -11,8 +11,8 @@ const books = defineCollection({
       readtime: z.number(),
       description: z.string(),
       buy: z.object({
-         spain: z.string(),
-         usa: z.string()
+         spain: z.url(),
+         usa: z.url()
       })
    })
 })
