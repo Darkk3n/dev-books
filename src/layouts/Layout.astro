@@ -1,3 +1,7 @@
+---
+import "../styles/global.css";
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
@@ -6,18 +10,26 @@
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>Dev Books</title>
 	</head>
 	<body>
-		<slot />
+		<div>
+			<slot />
+		</div>
 	</body>
 </html>
 
 <style>
-	html,
-	body {
+	@reference "../styles/global.css";
+	html {
 		margin: 0;
 		width: 100%;
 		height: 100%;
+	}
+	body {
+		@apply grid place-content-center p-20;
+	}
+	body > div {
+		@apply container;
 	}
 </style>
