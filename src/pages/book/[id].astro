@@ -1,5 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
+import { SHOW_BUY_BUTTON } from "astro:env/server";
+import AmazonLogo from "../../components/AmazonLogo.astro";
 import Layout from "../../layouts/Layout.astro";
 
 export async function getStaticPaths() {
@@ -19,7 +21,7 @@ if (!book) {
 	return Astro.redirect("/404");
 }
 const { id } = book;
-const { title, img } = book.data;
+const { title, img, buy } = book.data;
 const { Content } = await render(book);
 ---
 
@@ -31,7 +33,20 @@ const { Content } = await render(book);
 				src={`/${img}`}
 				transition:name={`img-${id}`}
 			/>
-			<!-- Purchase Link -->
+			{
+				SHOW_BUY_BUTTON && (
+					<a
+						href={buy.spain}
+						title="Comprar Libro"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="mt-5 text-balance inline-flex gap-2 items-center bg-yellow-400 hover:bg-yellow-500 active:bg-yellow-600 text-black font-bold py-2 px-4 rounded-lg border border-yellow-500 transition duration-200 ease-in-out hover:scale-105 justify-center text-center"
+					>
+						Comprar en Amazon Spain
+						<AmazonLogo />
+					</a>
+				)
+			}
 		</aside>
 		<main class="max-w-3xl">
 			<h1 class="text-4xl font-bold mb-4">{title}</h1>
