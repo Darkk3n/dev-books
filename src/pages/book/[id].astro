@@ -33,6 +33,7 @@ const { Content } = await render(book);
 				src={`/${img}`}
 				transition:name={`img-${id}`}
 			/>
+			<span id="score" class="text-xs mt-3"></span>
 			{
 				SHOW_BUY_BUTTON && (
 					<a
@@ -56,3 +57,16 @@ const { Content } = await render(book);
 		</main>
 	</div>
 </Layout>
+<script>
+	import { SCORE_API_ENDPOINT } from "astro:env/client";
+
+	const scoreElement = document.querySelector("#score");
+
+	fetch(SCORE_API_ENDPOINT)
+		.then((res) => res.text())
+		.then((scoreValue) => {
+			if (scoreElement) {
+				scoreElement.innerHTML = `⭐️ Puntuacion: ${scoreValue.trim()}/5`;
+			}
+		});
+</script>
