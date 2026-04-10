@@ -35,7 +35,11 @@ export const prerender = true;
 				src={`/${img}`}
 				transition:name={`img-${id}`}
 			/>
-			<BookScore server:defer />
+			<BookScore server:defer>
+				<span slot="fallback" class="text-xs opacity-70 mt-3"
+					>Cargando Puntuacion...</span
+				>
+			</BookScore>
 			{
 				SHOW_BUY_BUTTON && (
 					<a
