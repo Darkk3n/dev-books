@@ -1,0 +1,23 @@
+---
+import AmazonLogo from "./AmazonLogo.astro";
+
+const MX = "mx";
+const country = Astro.request.headers.get("X-Vercel-IP-Country") ?? "MX";
+console.log("Country:", country);
+const storeCountry = country === MX ? "mx" : "us";
+const countryName = country === MX ? "México" : "Estados Unidos";
+
+const { buy } = Astro.props;
+const url = buy[storeCountry];
+---
+
+<a
+	href={url}
+	title="Comprar Libro"
+	target="_blank"
+	rel="noopener noreferrer"
+	class="mt-5 text-balance inline-flex gap-2 items-center bg-yellow-400 hover:bg-yellow-500 active:bg-yellow-600 text-black font-bold py-2 px-4 rounded-lg border border-yellow-500 transition duration-200 ease-in-out hover:scale-105 justify-center text-center"
+>
+	Comprar en Amazon {countryName}
+	<AmazonLogo />
+</a>
